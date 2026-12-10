@@ -3,12 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>😊</title>
+  <title>هابي فيس 😊💛</title>
+  <!-- استدعاء خط تجوال (Tajawal) لإضفاء نعومة ووضوح على الخط العربي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  
   <style>
+    /* إعادة ضبط الهوامش وإصلاح التحديد الأساسي */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
+
+    :root {
+      --bg-top: #fffbeb;
+      --bg-bottom: #fef3c7;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --glow-color: rgba(251, 191, 36, 0.25);
+    }
+
     body {
       margin: 0;
       min-height: 100dvh;
@@ -16,96 +32,495 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      font-family: 'Tajawal', system-ui, -apple-system, "Segoe UI", sans-serif;
       color: #1e293b;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.8s ease;
     }
+
+    /* هالة دافئة ناعمة في الخلفية تتنفس بهدوء */
+    .ambient-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: breathe 6s ease-in-out infinite;
+      transition: background 0.8s ease;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    /* البطاقة الرئيسية */
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 380px;
-      background: #ffffff;
-      border-radius: 26px;
-      padding: 26px 22px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 230, 138, 0.7);
+      border-radius: 30px;
+      padding: 24px 22px 26px;
       text-align: center;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      box-shadow: 
+        0 18px 40px rgba(217, 119, 6, 0.08),
+        0 4px 12px rgba(15, 23, 42, 0.03);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .face-btn {
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      border: 2px solid #fde68a;
+
+    /* الشريط العلوي: شارة جرعة اللطف + زر الصوت الهادئ */
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .kindness-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: #fffbeb;
-      font-size: 3.3rem;
+      border: 1px solid #fde68a;
+      color: #b45309;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: transform 0.25s ease;
+    }
+
+    .kindness-badge.bump {
+      transform: scale(1.08);
+    }
+
+    .sound-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      color: #b45309;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.2s ease;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
     }
-    .face-btn:active {
-      transform: scale(0.93) rotate(-4deg);
+
+    .sound-btn:hover {
       background: #fef3c7;
     }
-    .msg {
-      margin: 0 0 22px;
-      font-size: 1.04rem;
-      line-height: 1.75;
-      min-height: 3.5rem;
-      color: #334155;
+
+    .sound-btn:active {
+      transform: scale(0.9);
     }
+
+    /* زر الإيموجي الدائري */
+    .face-wrapper {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+    }
+
+    .face-btn {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid #fde68a;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #fffbeb);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.12);
+      font-size: 3.5rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .face-btn:hover {
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    .face-btn:active {
+      transform: scale(0.91) rotate(-5deg);
+      background: #fef3c7;
+    }
+
+    /* حركة القفزة اللطيفة للإيموجي */
+    .pop-anim {
+      animation: gentlePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes gentlePop {
+      0% { transform: scale(0.75) rotate(-8deg); }
+      60% { transform: scale(1.12) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* نص الرسالة وحركة ظهورها */
+    .msg-container {
+      min-height: 4.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 18px;
+      padding: 0 6px;
+    }
+
+    .msg {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.75;
+      color: #334155;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .msg.fade-out {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* نقاط التقدم اللطيفة */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #fde68a;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: #f59e0b;
+    }
+
+    /* الزر الرئيسي */
     .action {
       width: 100%;
-      padding: 13px 18px;
+      padding: 14px 18px;
       border: none;
-      border-radius: 16px;
-      background: #f59e0b;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
       color: #ffffff;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
     }
+
+    .action:hover {
+      filter: brightness(1.03);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+    }
+
     .action:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
       background: #d97706;
     }
+
+    /* التلميح السفلي */
     .hint {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: #64748b;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #78716c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* الجزيئات الطائرة (قلوب ولمعات) */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.25rem;
+      animation: floatUp var(--dur, 1.2s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(calc(var(--dx) * 0.25), -20px) scale(1.1) rotate(calc(var(--rot) * 0.3));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.85) rotate(var(--rot));
+      }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <button id="face" class="face-btn" aria-label="تغيير الوجه">🙂</button>
-    <p id="msg" class="msg">هابي فيس على السريع.. أتمنى يومك يكون لطيف.</p>
-    <button id="next" class="action">كمان هابي فيس</button>
-    <div class="hint">دوس على الوش أو الزرار</div>
+  <!-- هالة دافئة في الخلفية -->
+  <div class="ambient-glow" id="glow"></div>
+
+  <main class="card" id="card">
+    <!-- رأس البطاقة: عداد رقمي بسيط + زر الصوت -->
+    <div class="card-header">
+      <div class="kindness-badge" id="badge">
+        <span>✨</span>
+        <span id="counter-text">١</span>
+      </div>
+      <button id="sound-toggle" class="sound-btn" aria-label="تفعيل أو كتم الصوت اللطيف" title="صوت ناعم عند الضغط">
+        🔔
+      </button>
+    </div>
+
+    <!-- زر الوجه التفاعلي -->
+    <div class="face-wrapper">
+      <button id="face" class="face-btn" aria-label="تغيير الوجه">🙂</button>
+    </div>
+
+    <!-- حاوية الرسالة -->
+    <div class="msg-container">
+      <p id="msg" class="msg">هابي فيس على السريع.. أتمنى يومك يكون لطيف.</p>
+    </div>
+
+    <!-- نقاط مؤشر الرسائل -->
+    <div class="dots" id="dots"></div>
+
+    <!-- زر الانتقال للرسالة التالية -->
+    <button id="next" class="action">كمان هابي فيس 💛</button>
+
+    <div class="hint">دوس على الوش أو الزرار عشان تاخد جرعة روقان ✨</div>
   </main>
 
   <script>
+    // قائمة الرسائل الدافئة باللهجة المصرية اللطيفة مع لمسات ألوان هادئة لكل رسالة
     const items = [
-      { face: "🙂", msg: "هابي فيس على السريع.. أتمنى يومك يكون لطيف." },
-      { face: "😄", msg: "ده هابي فيس بسيط يشاركك شوية روقان النهاردة." },
-      { face: "😊", msg: "حاجة خفيفة من غير أي مناسبة.. بس ابتسامة." },
-      { face: "😎", msg: "الهابي فيس ده رايق على الآخر.. خد منه واحدة." },
-      {face: "🍬", msg: "بونبونية .. أتمنى يومك يكون لطيف."}
+      { 
+        face: "🙂", 
+        msg: "هابي فيس على السريع.. أتمنى يومك يكون لطيف.",
+        sparkles: ["✨", "💛", "🌟"],
+        glow: "rgba(251, 191, 36, 0.28)"
+      },
+      { 
+        face: "😄", 
+        msg: "ده هابي فيس بسيط يشاركك شوية روقان النهاردة.",
+        sparkles: ["☀️", "✨", "😄"],
+        glow: "rgba(245, 158, 11, 0.28)"
+      },
+      { 
+        face: "😊", 
+        msg: "حاجة خفيفة من غير أي مناسبة.. بس ابتسامة ليك.",
+        sparkles: ["🌸", "💛", "✨"],
+        glow: "rgba(253, 186, 116, 0.30)"
+      },
+      { 
+        face: "😎", 
+        msg: "الهابي فيس ده رايق على الآخر.. خد منه شوية طاقة.",
+        sparkles: ["⚡", "✨", "🌟"],
+        glow: "rgba(250, 204, 21, 0.28)"
+      },
+      { 
+        face: "🍬", 
+        msg: "بونبونية حلوة زيك.. أتمنى يومك يكون خفيف ولطيف.",
+        sparkles: ["🍬", "💖", "✨"],
+        glow: "rgba(244, 114, 182, 0.22)"
+      },
+      { 
+        face: "☕", 
+        msg: "خد نفس عميق وفكّ تكشيرتك.. كل حاجة هتعدي وتبقى زي الفل.",
+        sparkles: ["🤎", "✨", "🌿"],
+        glow: "rgba(217, 119, 6, 0.24)"
+      },
+      { 
+        face: "🌸", 
+        msg: "تذكرة صغيرة: وجودك في الدنيا بيفرق وبيسيب أثر حلو.",
+        sparkles: ["🌸", "🌷", "💛"],
+        glow: "rgba(251, 113, 133, 0.22)"
+      },
+      { 
+        face: "🌤️", 
+        msg: "حتى لو اليوم زحمة، دايماً فيه مساحة صغيرة للروقان.",
+        sparkles: ["🌤️", "✨", "🕊️"],
+        glow: "rgba(253, 224, 71, 0.30)"
+      },
+      { 
+        face: "🧸", 
+        msg: " إنت بتعمل اللي عليك وزيادة.",
+        sparkles: ["💛", "🤍", "✨"],
+        glow: "rgba(251, 146, 60, 0.25)"
+      }
     ];
 
     let index = 0;
+    let doseCount = 1;
+    let soundEnabled = true;
+    let audioCtx = null;
+
     const faceEl = document.getElementById("face");
     const msgEl = document.getElementById("msg");
     const nextEl = document.getElementById("next");
+    const dotsEl = document.getElementById("dots");
+    const counterTextEl = document.getElementById("counter-text");
+    const badgeEl = document.getElementById("badge");
+    const glowEl = document.getElementById("glow");
+    const soundToggleEl = document.getElementById("sound-toggle");
 
-    function updateCard() {
-      index = (index + 1) % items.length;
-      faceEl.textContent = items[index].face;
-      msgEl.textContent = items[index].msg;
+    // تحويل الأرقام الإنجليزية إلى عربية شرقية (١، ٢، ٣...) لمزيد من الدفء
+    function toArabicDigits(num) {
+      return num.toString().replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
     }
+
+    // إنشاء نقاط التقدم أسفل الرسالة
+    function initDots() {
+      dotsEl.innerHTML = "";
+      items.forEach((_, i) => {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (i === 0 ? " active" : "");
+        dotsEl.appendChild(dot);
+      });
+    }
+
+    function updateDots() {
+      const dots = dotsEl.querySelectorAll(".dot");
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+
+    // توليد نغمة موسيقية ناعمة جداً باستخدام Web Audio API بدون ملفات خارجية
+    function playGentleChime() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        // اختيار نغمة دافئة عشوائية من سلم خماسي مريح للأذن
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.00];
+        const freq = notes[index % notes.length];
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.02, now + 0.25);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.46);
+      } catch (e) {
+        // تجاهل أي قيود صوتية في المتصفح بهدوء
+      }
+    }
+
+    // إطلاق جزيئات لطيفة (قلوب ولمعات) تتطاير حول مكان الضغط
+    function spawnParticles(originEl, emojis) {
+      const rect = originEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const count = 6;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+        p.textContent = emojis[i % emojis.length];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.5 - 0.25);
+        const distance = 65 + Math.random() * 55;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 45; // تميل للصعود لأعلى
+        const rot = (Math.random() * 60 - 30) + "deg";
+        const dur = (0.95 + Math.random() * 0.45) + "s";
+
+        p.style.left = `${centerX - 10}px`;
+        p.style.top = `${centerY - 10}px`;
+        p.style.setProperty("--dx", `${dx}px`);
+        p.style.setProperty("--dy", `${dy}px`);
+        p.style.setProperty("--rot", rot);
+        p.style.setProperty("--dur", dur);
+
+        document.body.appendChild(p);
+        p.addEventListener("animationend", () => p.remove());
+      }
+    }
+
+    // تحديث البطاقة بسلاسة
+    function updateCard(event) {
+      index = (index + 1) % items.length;
+      doseCount++;
+      const current = items[index];
+
+      // تشغيل الصوت اللطيف
+      playGentleChime();
+
+      // تحديث العداد الرقمي البسيط
+      counterTextEl.textContent = toArabicDigits(doseCount);
+      badgeEl.classList.remove("bump");
+      void badgeEl.offsetWidth;
+      badgeEl.classList.add("bump");
+
+      // تغيير لون الهالة الخلفية برفق
+      document.documentElement.style.setProperty("--glow-color", current.glow);
+
+      // حركة الإيموجي
+      faceEl.textContent = current.face;
+      faceEl.classList.remove("pop-anim");
+      void faceEl.offsetWidth; // إعادة تفعيل الأنيميشن
+      faceEl.classList.add("pop-anim");
+
+      // انتقال ناعم للنص
+      msgEl.classList.add("fade-out");
+      setTimeout(() => {
+        msgEl.textContent = current.msg;
+        msgEl.classList.remove("fade-out");
+      }, 160);
+
+      // تحديث النقاط وإطلاق اللمعات
+      updateDots();
+      const triggerEl = event && event.currentTarget ? event.currentTarget : faceEl;
+      spawnParticles(triggerEl, current.sparkles);
+    }
+
+    // زر كتم / تفعيل الصوت
+    soundToggleEl.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleEl.textContent = soundEnabled ? "🔔" : "🔕";
+      if (soundEnabled) playGentleChime();
+    });
 
     faceEl.addEventListener("click", updateCard);
     nextEl.addEventListener("click", updateCard);
+
+    // تهيئة النقاط عند التحميل
+    initDots();
   </script>
 </body>
 </html>
