@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>:)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #1e293b;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .face-btn {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      font-size: 3.3rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .face-btn:active {
+      transform: scale(0.93) rotate(-4deg);
+      background: #fef3c7;
+    }
+    .msg {
+      margin: 0 0 22px;
+      font-size: 1.04rem;
+      line-height: 1.75;
+      min-height: 3.5rem;
+      color: #334155;
+    }
+    .action {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 16px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .action:active {
+      transform: scale(0.98);
+      background: #d97706;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <button id="face" class="face-btn" aria-label="تغيير الوجه">🙂</button>
+    <p id="msg" class="msg">هابي فيس على السريع.. أتمنى يومك يكون لطيف.</p>
+    <button id="next" class="action">كمان هابي فيس</button>
+    <div class="hint">دوس على الوش أو الزرار</div>
+  </main>
+
+  <script>
+    const items = [
+      { face: "🙂", msg: "هابي فيس على السريع.. أتمنى يومك يكون لطيف." },
+      { face: "😄", msg: "ده هابي فيس بسيط يشاركك شوية روقان النهاردة." },
+      { face: "😊", msg: "حاجة خفيفة من غير أي مناسبة.. بس ابتسامة." },
+      { face: "😎", msg: "الهابي فيس ده رايق على الآخر.. خد منه واحدة." }
+    ];
+
+    let index = 0;
+    const faceEl = document.getElementById("face");
+    const msgEl = document.getElementById("msg");
+    const nextEl = document.getElementById("next");
+
+    function updateCard() {
+      index = (index + 1) % items.length;
+      faceEl.textContent = items[index].face;
+      msgEl.textContent = items[index].msg;
+    }
+
+    faceEl.addEventListener("click", updateCard);
+    nextEl.addEventListener("click", updateCard);
+  </script>
+</body>
+</html>
