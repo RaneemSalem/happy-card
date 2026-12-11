@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   
   <style>
-    /* إعادة ضبط الهوامش وإصلاح التحديد الأساسي */
+    /* إعادة ضبط الهوامش وإصلاح المحدد العام */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -20,9 +20,46 @@
     :root {
       --bg-top: #fffbeb;
       --bg-bottom: #fef3c7;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(253, 230, 138, 0.75);
+      --card-shadow: rgba(217, 119, 6, 0.08);
+      --text-main: #1e293b;
+      --text-msg: #334155;
+      --text-hint: #78716c;
+      --pill-bg: #fffbeb;
+      --pill-border: #fde68a;
+      --pill-text: #b45309;
+      --face-bg-start: #ffffff;
+      --face-bg-end: #fffbeb;
+      --dot-inactive: #fde68a;
       --accent: #f59e0b;
+      --accent-2: #fbbf24;
       --accent-dark: #d97706;
+      --btn-shadow: rgba(245, 158, 11, 0.28);
       --glow-color: rgba(251, 191, 36, 0.25);
+    }
+
+    /* ثيم ليل النجوم الداكن */
+    body.theme-night {
+      --bg-top: #03050a;
+      --bg-bottom: #090d1a;
+      --card-bg: rgba(15, 23, 42, 0.84);
+      --card-border: rgba(251, 191, 36, 0.26);
+      --card-shadow: rgba(0, 0, 0, 0.65);
+      --text-main: #f8fafc;
+      --text-msg: #e2e8f0;
+      --text-hint: #94a3b8;
+      --pill-bg: rgba(15, 23, 42, 0.78);
+      --pill-border: rgba(251, 191, 36, 0.3);
+      --pill-text: #fcd34d;
+      --face-bg-start: #1e293b;
+      --face-bg-end: #0f172a;
+      --dot-inactive: rgba(251, 191, 36, 0.24);
+      --accent: #eab308;
+      --accent-2: #f59e0b;
+      --accent-dark: #ca8a04;
+      --btn-shadow: rgba(234, 179, 8, 0.24);
+      --glow-color: rgba(250, 204, 21, 0.14);
     }
 
     body {
@@ -34,10 +71,73 @@
       padding: 20px;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       font-family: 'Tajawal', system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #1e293b;
+      color: var(--text-main);
       overflow: hidden;
       position: relative;
-      transition: background 0.8s ease;
+      transition: background 0.7s ease, color 0.4s ease;
+    }
+
+    /* طبقة النجوم في الخلفية لثيم الليل */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.75s ease;
+      overflow: hidden;
+    }
+
+    body.theme-night .starfield {
+      opacity: 1;
+    }
+
+    .sky-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: twinkleStar var(--twinkle-dur, 3.5s) ease-in-out infinite;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% {
+        opacity: var(--min-op, 0.22);
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.22);
+      }
+    }
+
+    /* شهاب ناعم يمر في سماء الليل بهدوء */
+    .shooting-star {
+      position: absolute;
+      top: 12%;
+      left: 78%;
+      width: 95px;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), transparent);
+      border-radius: 999px;
+      opacity: 0;
+      transform: rotate(-35deg);
+      animation: shootAcross 10s ease-in-out infinite;
+      animation-delay: 2s;
+    }
+
+    @keyframes shootAcross {
+      0%, 82% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+      }
+      86% {
+        opacity: 0.95;
+      }
+      94%, 100% {
+        opacity: 0;
+        transform: translate(-270px, 190px) rotate(-35deg);
+      }
     }
 
     /* هالة دافئة ناعمة في الخلفية تتنفس بهدوء */
@@ -64,51 +164,99 @@
       z-index: 1;
       width: 100%;
       max-width: 380px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(253, 230, 138, 0.7);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
       border-radius: 30px;
-      padding: 24px 22px 26px;
+      padding: 22px 22px 26px;
       text-align: center;
       box-shadow: 
-        0 18px 40px rgba(217, 119, 6, 0.08),
+        0 18px 40px var(--card-shadow),
         0 4px 12px rgba(15, 23, 42, 0.03);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
     }
 
-    /* الشريط العلوي: شارة جرعة اللطف + زر الصوت الهادئ */
+    /* الشريط العلوي: العداد + مبدل الجو + أزرار المظروف والصوت */
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     .kindness-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #b45309;
-      font-size: 0.82rem;
+      gap: 5px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      font-size: 0.85rem;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
     }
 
     .kindness-badge.bump {
       transform: scale(1.08);
     }
 
-    .sound-btn {
+    /* مبدّل الجو المدمج (الصباح الدافئ / ليل النجوم) */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .theme-dot:hover {
+      transform: scale(1.15);
+    }
+
+    .theme-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 3.5px var(--accent);
+    }
+
+    .theme-dot[data-theme="warm"] {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+    }
+
+    .theme-dot[data-theme="night"] {
+      background: radial-gradient(circle at 30% 30%, #334155, #03050a);
+    }
+
+    /* أزرار التحكم الصغيرة (المظروف السري والصوت) */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      position: relative;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid #fde68a;
-      background: #fffbeb;
-      color: #b45309;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--pill-text);
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -116,12 +264,36 @@
       transition: all 0.2s ease;
     }
 
-    .sound-btn:hover {
-      background: #fef3c7;
+    .icon-btn:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
     }
 
-    .sound-btn:active {
+    .icon-btn:active {
       transform: scale(0.9);
+    }
+
+    /* نقطة تنبيه صغيرة عند وجود رسالة خفية محفوظة */
+    .secret-indicator {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid var(--card-bg);
+      display: none;
+    }
+
+    .icon-btn.has-secret .secret-indicator {
+      display: block;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
     }
 
     /* زر الإيموجي الدائري */
@@ -136,24 +308,23 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      border: 2.5px solid #fde68a;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #fffbeb);
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.12);
+      border: 2.5px solid var(--pill-border);
+      background: radial-gradient(circle at 30% 30%, var(--face-bg-start), var(--face-bg-end));
+      box-shadow: 0 8px 20px var(--card-shadow);
       font-size: 3.5rem;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s ease, border-color 0.4s ease;
     }
 
     .face-btn:hover {
-      border-color: #fbbf24;
+      border-color: var(--accent);
       transform: translateY(-2px);
     }
 
     .face-btn:active {
       transform: scale(0.91) rotate(-5deg);
-      background: #fef3c7;
     }
 
     /* حركة القفزة اللطيفة للإيموجي */
@@ -173,7 +344,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       padding: 0 6px;
     }
 
@@ -182,13 +353,79 @@
       font-size: 1.1rem;
       font-weight: 500;
       line-height: 1.75;
-      color: #334155;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      color: var(--text-msg);
+      transition: opacity 0.22s ease, transform 0.22s ease, color 0.4s ease;
     }
 
     .msg.fade-out {
       opacity: 0;
       transform: translateY(6px);
+    }
+
+    /* معاينة المظروف السري القابلة للطي داخل البطاقة */
+    .secret-envelope-box {
+      display: none;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--pill-bg);
+      border: 1px dashed var(--accent);
+      overflow: hidden;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .secret-envelope-box.visible {
+      display: block;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .secret-envelope-toggle {
+      width: 100%;
+      padding: 8px 14px;
+      border: none;
+      background: transparent;
+      color: var(--pill-text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .secret-envelope-toggle .chevron {
+      font-size: 0.72rem;
+      transition: transform 0.25s ease;
+    }
+
+    .secret-envelope-box.expanded .secret-envelope-toggle .chevron {
+      transform: rotate(180deg);
+    }
+
+    .secret-envelope-body {
+      max-height: 0;
+      opacity: 0;
+      padding: 0 14px;
+      color: var(--text-msg);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+    }
+
+    .secret-envelope-box.expanded .secret-envelope-body {
+      max-height: 160px;
+      opacity: 1;
+      padding: 4px 14px 12px;
+      border-top: 1px solid var(--pill-border);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* نقاط التقدم اللطيفة */
@@ -203,13 +440,13 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: #fde68a;
+      background: var(--dot-inactive);
       transition: all 0.3s ease;
     }
 
     .dot.active {
       width: 20px;
-      background: #f59e0b;
+      background: var(--accent);
     }
 
     /* الزر الرئيسي */
@@ -218,35 +455,176 @@
       padding: 14px 18px;
       border: none;
       border-radius: 18px;
-      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
       color: #ffffff;
       font-family: inherit;
       font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+      box-shadow: 0 8px 20px var(--btn-shadow);
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .action:hover {
       filter: brightness(1.03);
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
     }
 
     .action:active {
       transform: scale(0.97);
-      background: #d97706;
     }
 
     /* التلميح السفلي */
     .hint {
       margin-top: 14px;
       font-size: 0.82rem;
-      color: #78716c;
+      color: var(--text-hint);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+      transition: color 0.4s ease;
+    }
+
+    /* نافذة الرسالة الخفية / الاعتراف اليومي (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 350px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--pill-border);
+      border-radius: 26px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      transform: scale(0.92) translateY(10px);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--pill-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .close-modal {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pill-bg);
+      color: var(--text-hint);
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .secret-textarea {
+      width: 100%;
+      min-height: 105px;
+      border-radius: 16px;
+      border: 1.5px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      padding: 12px 14px;
+      resize: none;
+      outline: none;
+      user-select: text;
+      transition: border-color 0.25s ease;
+    }
+
+    .secret-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .secret-read-view {
+      background: var(--pill-bg);
+      border: 1px dashed var(--accent);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin: 6px 0 14px;
+      color: var(--text-main);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .modal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .modal-btn.primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #ffffff;
+    }
+
+    .modal-btn.secondary {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+    }
+
+    /* تنويه الخصوصية داخل النافذة */
+    .privacy-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text-hint);
     }
 
     /* الجزيئات الطائرة (قلوب ولمعات) */
@@ -275,19 +653,37 @@
   </style>
 </head>
 <body>
+  <!-- سماء النجوم المتلألئة لثيم الليل -->
+  <div class="starfield" id="starfield" aria-hidden="true">
+    <div class="shooting-star"></div>
+  </div>
+
   <!-- هالة دافئة في الخلفية -->
   <div class="ambient-glow" id="glow"></div>
 
   <main class="card" id="card">
-    <!-- رأس البطاقة: عداد رقمي بسيط + زر الصوت -->
+    <!-- رأس البطاقة: عداد رقمي بسيط + مبدل الجو + أزرار الهمسة والصوت -->
     <div class="card-header">
       <div class="kindness-badge" id="badge">
         <span>✨</span>
         <span id="counter-text">١</span>
       </div>
-      <button id="sound-toggle" class="sound-btn" aria-label="تفعيل أو كتم الصوت اللطيف" title="صوت ناعم عند الضغط">
-        🔔
-      </button>
+
+      <!-- مبدّل الجو (الصباح الدافئ / ليل النجوم) -->
+      <div class="theme-switcher" role="group" aria-label="تغيير جو البطاقة">
+        <button class="theme-dot active" data-theme="warm" title="جو الصباح الدافئ" aria-label="جو الصباح الدافئ"></button>
+        <button class="theme-dot" data-theme="night" title="ليل النجوم" aria-label="ليل النجوم"></button>
+      </div>
+
+      <div class="header-actions">
+        <button id="secret-btn" class="icon-btn" aria-label="رسالة خفية أو اعتراف يومي" title="همسة خفية">
+          💌
+          <span class="secret-indicator"></span>
+        </button>
+        <button id="sound-toggle" class="icon-btn" aria-label="تفعيل أو كتم الصوت اللطيف" title="صوت ناعم عند الضغط">
+          🔔
+        </button>
+      </div>
     </div>
 
     <!-- زر الوجه التفاعلي -->
@@ -300,6 +696,16 @@
       <p id="msg" class="msg">هابي فيس على السريع.. أتمنى يومك يكون لطيف.</p>
     </div>
 
+    <!-- معاينة المظروف السري القابلة للطي داخل البطاقة -->
+    <div class="secret-envelope-box" id="secret-envelope-box">
+      <button type="button" class="secret-envelope-toggle" id="secret-envelope-toggle" aria-expanded="false">
+        <span>✉️</span>
+        <span>همستك الخفية المحفوظة</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="secret-envelope-body" id="secret-envelope-body"></div>
+    </div>
+
     <!-- نقاط مؤشر الرسائل -->
     <div class="dots" id="dots"></div>
 
@@ -308,6 +714,38 @@
 
     <div class="hint">دوس على الوش أو الزرار عشان تاخد جرعة روقان ✨</div>
   </main>
+
+  <!-- نافذة الرسالة الخفية / الاعتراف اليومي -->
+  <div class="modal-backdrop" id="secret-modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="modal-title-text">
+      <div class="modal-top">
+        <div class="modal-title" id="modal-title-text">
+          <span>💌</span>
+          <span id="modal-heading">اعتراف يومي خفي</span>
+        </div>
+        <button class="close-modal" id="close-modal" aria-label="إغلاق">✕</button>
+      </div>
+
+      <!-- وضع الكتابة -->
+      <div id="write-section">
+        <textarea id="secret-input" class="secret-textarea" maxlength="220" placeholder="اكتب رسالة لنفسك، امتنان بسيط، أو اعتراف تخبيه جوه المظروف..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn primary" id="save-secret">قفل المظروف وحفظه ✉️</button>
+        </div>
+        <p class="privacy-note">🔒 كل اللي بتكتبه بيتحفظ محلياً في متصفحك على جهازك فقط (localStorage) ومش بيخرج من المتصفح أو يتبعت لأي مكان.</p>
+      </div>
+
+      <!-- وضع القراءة بعد فتح المظروف -->
+      <div id="read-section" style="display: none;">
+        <div class="secret-read-view" id="secret-display"></div>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn secondary" id="edit-secret">تعديل ✏️</button>
+          <button type="button" class="modal-btn primary" id="delete-secret">مسح وكتابة جديد 🗑️</button>
+        </div>
+        <p class="privacy-note">🔒 محفوظ محلياً في متصفحك فقط ولا يغادر جهازك أبداً.</p>
+      </div>
+    </div>
+  </div>
 
   <script>
     // قائمة الرسائل الدافئة باللهجة المصرية اللطيفة مع لمسات ألوان هادئة لكل رسالة
@@ -379,8 +817,189 @@
     const dotsEl = document.getElementById("dots");
     const counterTextEl = document.getElementById("counter-text");
     const badgeEl = document.getElementById("badge");
-    const glowEl = document.getElementById("glow");
     const soundToggleEl = document.getElementById("sound-toggle");
+
+    // توليد نجوم متلألئة بأحجام مختلفة في خلفية السماء السوداء
+    const starfieldEl = document.getElementById("starfield");
+    function initStarfield() {
+      if (!starfieldEl) return;
+      const starCount = 80;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("span");
+        star.className = "sky-star";
+        const size = Math.random() < 0.72 ? (Math.random() * 1.4 + 1) : (Math.random() * 1.8 + 2.2);
+        star.style.width = `${size.toFixed(1)}px`;
+        star.style.height = `${size.toFixed(1)}px`;
+        star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.setProperty("--twinkle-dur", `${(2.3 + Math.random() * 3.8).toFixed(1)}s`);
+        star.style.setProperty("--twinkle-delay", `${(Math.random() * 4).toFixed(1)}s`);
+        star.style.setProperty("--min-op", (0.18 + Math.random() * 0.32).toFixed(2));
+        if (size > 2.4) {
+          star.style.boxShadow = "0 0 6px rgba(255, 255, 255, 0.8)";
+        }
+        starfieldEl.appendChild(star);
+      }
+    }
+    initStarfield();
+
+    // منطق مبدل الجو (الصباح الدافئ / ليل النجوم)
+    const themeDots = document.querySelectorAll(".theme-dot");
+    const themeConfigs = {
+      warm: {
+        cls: "",
+        btnText: "كمان هابي فيس 💛",
+        defaultGlow: "rgba(251, 191, 36, 0.25)"
+      },
+      night: {
+        cls: "theme-night",
+        btnText: "كمان هابي فيس 🌙",
+        defaultGlow: "rgba(250, 204, 21, 0.14)"
+      }
+    };
+
+    function applyTheme(themeKey) {
+      const cfg = themeConfigs[themeKey] || themeConfigs.warm;
+      document.body.className = cfg.cls;
+      nextEl.textContent = cfg.btnText;
+      document.documentElement.style.setProperty("--glow-color", cfg.defaultGlow);
+
+      themeDots.forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.theme === themeKey);
+      });
+
+      try {
+        localStorage.setItem("happy_face_theme", themeKey);
+      } catch (e) {}
+    }
+
+    themeDots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        applyTheme(dot.dataset.theme);
+        playGentleChime();
+        spawnParticles(dot, dot.dataset.theme === "night" ? ["✨", "⭐", "🌙"] : ["✨", "💫", "💛"]);
+      });
+    });
+
+    try {
+      const savedTheme = localStorage.getItem("happy_face_theme");
+      applyTheme(savedTheme && themeConfigs[savedTheme] ? savedTheme : "warm");
+    } catch (e) {
+      applyTheme("warm");
+    }
+
+    // منطق المظروف السري والاعتراف اليومي (محلي في localStorage فقط)
+    const secretBtn = document.getElementById("secret-btn");
+    const secretEnvelopeBox = document.getElementById("secret-envelope-box");
+    const secretEnvelopeToggle = document.getElementById("secret-envelope-toggle");
+    const secretEnvelopeBody = document.getElementById("secret-envelope-body");
+    const secretModal = document.getElementById("secret-modal");
+    const closeModalBtn = document.getElementById("close-modal");
+    const modalHeading = document.getElementById("modal-heading");
+    const writeSection = document.getElementById("write-section");
+    const readSection = document.getElementById("read-section");
+    const secretInput = document.getElementById("secret-input");
+    const secretDisplay = document.getElementById("secret-display");
+    const saveSecretBtn = document.getElementById("save-secret");
+    const editSecretBtn = document.getElementById("edit-secret");
+    const deleteSecretBtn = document.getElementById("delete-secret");
+
+    const SECRET_STORAGE_KEY = "happy_face_secret_note";
+
+    function getSavedSecret() {
+      try {
+        return localStorage.getItem(SECRET_STORAGE_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function syncSecretUI() {
+      const note = getSavedSecret().trim();
+      const hasNote = note.length > 0;
+      secretBtn.classList.toggle("has-secret", hasNote);
+      secretEnvelopeBox.classList.toggle("visible", hasNote);
+      secretEnvelopeBody.textContent = note;
+      if (!hasNote) {
+        secretEnvelopeBox.classList.remove("expanded");
+        secretEnvelopeToggle.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    secretEnvelopeToggle.addEventListener("click", () => {
+      const isExpanded = secretEnvelopeBox.classList.toggle("expanded");
+      secretEnvelopeToggle.setAttribute("aria-expanded", String(isExpanded));
+      if (isExpanded) {
+        playGentleChime();
+        spawnParticles(secretEnvelopeToggle, ["💌", "✨", "💛"]);
+      }
+    });
+
+    function openSecretModal(mode = "auto") {
+      const saved = getSavedSecret().trim();
+      secretModal.classList.add("open");
+      secretModal.setAttribute("aria-hidden", "false");
+
+      if (mode === "read" && saved) {
+        modalHeading.textContent = "مظروفك السري 💌";
+        secretDisplay.textContent = saved;
+        writeSection.style.display = "none";
+        readSection.style.display = "block";
+        playGentleChime();
+      } else {
+        modalHeading.textContent = saved ? "تعديل رسالتك الخفية ✏️" : "اعتراف يومي خفي 💌";
+        secretInput.value = saved;
+        readSection.style.display = "none";
+        writeSection.style.display = "block";
+        setTimeout(() => secretInput.focus(), 120);
+      }
+    }
+
+    function closeSecretModal() {
+      secretModal.classList.remove("open");
+      secretModal.setAttribute("aria-hidden", "true");
+    }
+
+    secretBtn.addEventListener("click", () => {
+      const saved = getSavedSecret().trim();
+      openSecretModal(saved ? "read" : "write");
+    });
+
+    closeModalBtn.addEventListener("click", closeSecretModal);
+    secretModal.addEventListener("click", (e) => {
+      if (e.target === secretModal) closeSecretModal();
+    });
+
+    saveSecretBtn.addEventListener("click", () => {
+      const text = secretInput.value.trim();
+      try {
+        if (text) {
+          localStorage.setItem(SECRET_STORAGE_KEY, text);
+        } else {
+          localStorage.removeItem(SECRET_STORAGE_KEY);
+        }
+      } catch (e) {}
+
+      syncSecretUI();
+      closeSecretModal();
+      if (text) {
+        playGentleChime();
+        spawnParticles(secretBtn, ["✉️", "💛", "✨"]);
+      }
+    });
+
+    editSecretBtn.addEventListener("click", () => {
+      openSecretModal("write");
+    });
+
+    deleteSecretBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(SECRET_STORAGE_KEY);
+      } catch (e) {}
+      secretInput.value = "";
+      syncSecretUI();
+      openSecretModal("write");
+    });
 
     // تحويل الأرقام الإنجليزية إلى عربية شرقية (١، ٢، ٣...) لمزيد من الدفء
     function toArabicDigits(num) {
@@ -419,7 +1038,6 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
 
-        // اختيار نغمة دافئة عشوائية من سلم خماسي مريح للأذن
         const notes = [523.25, 587.33, 659.25, 783.99, 880.00];
         const freq = notes[index % notes.length];
 
@@ -436,9 +1054,7 @@
 
         osc.start(now);
         osc.stop(now + 0.46);
-      } catch (e) {
-        // تجاهل أي قيود صوتية في المتصفح بهدوء
-      }
+      } catch (e) {}
     }
 
     // إطلاق جزيئات لطيفة (قلوب ولمعات) تتطاير حول مكان الضغط
@@ -456,7 +1072,7 @@
         const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.5 - 0.25);
         const distance = 65 + Math.random() * 55;
         const dx = Math.cos(angle) * distance;
-        const dy = Math.sin(angle) * distance - 45; // تميل للصعود لأعلى
+        const dy = Math.sin(angle) * distance - 45;
         const rot = (Math.random() * 60 - 30) + "deg";
         const dur = (0.95 + Math.random() * 0.45) + "s";
 
@@ -478,38 +1094,33 @@
       doseCount++;
       const current = items[index];
 
-      // تشغيل الصوت اللطيف
       playGentleChime();
 
-      // تحديث العداد الرقمي البسيط
       counterTextEl.textContent = toArabicDigits(doseCount);
       badgeEl.classList.remove("bump");
       void badgeEl.offsetWidth;
       badgeEl.classList.add("bump");
 
-      // تغيير لون الهالة الخلفية برفق
-      document.documentElement.style.setProperty("--glow-color", current.glow);
+      if (!document.body.classList.contains("theme-night")) {
+        document.documentElement.style.setProperty("--glow-color", current.glow);
+      }
 
-      // حركة الإيموجي
       faceEl.textContent = current.face;
       faceEl.classList.remove("pop-anim");
-      void faceEl.offsetWidth; // إعادة تفعيل الأنيميشن
+      void faceEl.offsetWidth;
       faceEl.classList.add("pop-anim");
 
-      // انتقال ناعم للنص
       msgEl.classList.add("fade-out");
       setTimeout(() => {
         msgEl.textContent = current.msg;
         msgEl.classList.remove("fade-out");
       }, 160);
 
-      // تحديث النقاط وإطلاق اللمعات
       updateDots();
       const triggerEl = event && event.currentTarget ? event.currentTarget : faceEl;
       spawnParticles(triggerEl, current.sparkles);
     }
 
-    // زر كتم / تفعيل الصوت
     soundToggleEl.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       soundToggleEl.textContent = soundEnabled ? "🔔" : "🔕";
@@ -519,8 +1130,8 @@
     faceEl.addEventListener("click", updateCard);
     nextEl.addEventListener("click", updateCard);
 
-    // تهيئة النقاط عند التحميل
     initDots();
+    syncSecretUI();
   </script>
 </body>
 </html>
